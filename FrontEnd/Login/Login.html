@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - WonderLearn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { "primary": "#f49d25", "primary-dark": "#d68212", "background-light": "#f8f7f5" },
+                    fontFamily: { "display": ["Lexend", "sans-serif"] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="Login.css">
+</head>
+
+<body class="bg-background-light font-display min-h-screen flex items-center justify-center p-4 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+
+    <div class="bg-white max-w-md w-full rounded-3xl p-8 shadow-2xl border-4 border-white ring-4 ring-primary/20 text-center relative overflow-hidden z-10">
+
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-primary/10 to-transparent"></div>
+
+        <div class="relative w-28 h-28 mx-auto mb-4">
+            <div class="w-full h-full bg-contain bg-center bg-no-repeat drop-shadow-lg animate-bounce"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFg_6vjQq2KM57RSaUVM9sGXImwpM17cAUjkVHljliwhmdhw79OwfnAvv_Vs3riJJMlr4jrSR2V9dcrAB0VBaLbn3dgwXDRHfSU5lOBuNB8NCM4K2DtUMEwfv--kHiFCbNzBNfY7Mj79TZ_DRhPuWBj_pB3sAGFVoLlqyTWVtoR5Yhxqk1Sjrj4iCQsVMrCGqKaTDatk9B13myvR5wWR38jG5HiY49z8QMG3LcmmPxEhkN6Gg-QGmKTWUgV9w6_Zu6252Ad4cLeMlX'); animation-duration: 3s;">
+            </div>
+        </div>
+
+        <h1 id="form-title" class="text-3xl font-black text-gray-800 mb-6">Welcome</h1>
+
+        <div class="flex justify-center gap-8 mb-6 border-b-2 border-gray-100" id="tabs-container">
+            <button onclick="switchTab('login')" id="btn-login" class="tab-btn active">Login</button>
+            <button onclick="switchTab('register')" id="btn-register" class="tab-btn">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="form-login" class="fade-in space-y-4">
+            <div class="text-left">
+                <label class="text-xs font-bold text-gray-400 uppercase ml-4">Email</label>
+                <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-3 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/20 transition-all">
+                    <input type="email" id="login-email" class="w-full bg-transparent border-none outline-none text-gray-800 text-lg font-bold placeholder:font-normal placeholder:text-sm">
+                    <span class="material-symbols-outlined text-gray-400">mail</span>
+                </div>
+            </div>
+            <div class="text-left">
+                <label class="text-xs font-bold text-gray-400 uppercase ml-4">Password</label>
+                <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-3 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/20 transition-all">
+                    <input type="password" id="login-pass" oninput="checkInput('login-pass', 'login-eye')" class="w-full bg-transparent border-none outline-none text-gray-800 text-lg font-bold placeholder:font-normal placeholder:text-sm">
+                    <span id="login-eye" style="display: none;" class="material-symbols-outlined eye-icon" onclick="togglePassword('login-pass', this)">visibility</span>
+                </div>
+            </div>
+            <div class="text-right">
+                <button onclick="switchTab('forgot')" class="text-sm font-bold text-primary hover:text-primary-dark hover:underline">Forgot Password?</button>
+            </div>
+            <button onclick="handleLogin()" class="w-full bg-primary hover:bg-primary-dark text-white text-xl font-black py-4 rounded-2xl shadow-[0_6px_0_0_#d68212] active:shadow-none active:translate-y-[6px] transition-all flex items-center justify-center gap-2 mt-4">
+                Login Now <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="form-register" class="hidden-form fade-in space-y-3">
+            <div class="flex gap-3 text-left">
+                <div class="w-2/3">
+                    <label class="text-xs font-bold text-gray-400 uppercase ml-2">Name</label>
+                    <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 focus-within:border-primary transition-all">
+                        <input type="text" id="reg-name" class="w-full bg-transparent border-none outline-none text-gray-800 font-bold">
+                    </div>
+                </div>
+                <div class="w-1/3">
+                    <label class="text-xs font-bold text-gray-400 uppercase ml-2">Age</label>
+                    <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-3 focus-within:border-primary transition-all">
+                        <input type="number" id="reg-age" class="w-full bg-transparent border-none outline-none text-gray-800 font-bold">
+                    </div>
+                </div>
+            </div>
+            <div class="text-left">
+                <label class="text-xs font-bold text-gray-400 uppercase ml-4">Email</label>
+                <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-3 focus-within:border-primary transition-all">
+                    <input type="email" id="reg-email" class="w-full bg-transparent border-none outline-none text-gray-800 font-bold">
+                </div>
+            </div>
+            <div class="text-left">
+                <label class="text-xs font-bold text-gray-400 uppercase ml-4">Create Password</label>
+                <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-3 focus-within:border-primary transition-all">
+                    <input type="password" id="reg-pass" oninput="checkInput('reg-pass', 'reg-eye')" class="w-full bg-transparent border-none outline-none text-gray-800 font-bold">
+                    <span id="reg-eye" style="display: none;" class="material-symbols-outlined eye-icon" onclick="togglePassword('reg-pass', this)">visibility</span>
+                </div>
+            </div>
+            <button onclick="handleRegister()" class="w-full bg-primary hover:bg-primary-dark text-white text-xl font-black py-4 rounded-2xl shadow-[0_6px_0_0_#d68212] active:shadow-none active:translate-y-[6px] transition-all flex items-center justify-center gap-2 mt-4">
+                Start Adventure <span class="material-symbols-outlined">rocket_launch</span>
+            </button>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="form-forgot" class="hidden-form fade-in space-y-4">
+            <p class="text-gray-500 font-medium text-sm">Enter your email to receive a magic link.</p>
+            <div class="text-left">
+                <div class="flex items-center w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-6 py-3 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/20 transition-all">
+                    <input type="email" id="forgot-email" placeholder="Your Email" class="w-full bg-transparent border-none outline-none text-gray-800 text-lg font-bold text-center placeholder:font-normal placeholder:text-sm">
+                </div>
+            </div>
+            <button onclick="handleForgotPassword()" class="w-full bg-primary hover:bg-primary-dark text-white text-xl font-black py-4 rounded-2xl shadow-[0_6px_0_0_#d68212] active:shadow-none active:translate-y-[6px] transition-all flex items-center justify-center gap-2">
+                Send Magic Link
+            </button>
+            <button onclick="switchTab('login')" class="text-gray-400 font-bold text-sm hover:text-gray-600 mt-4">← Back to Login</button>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="custom-modal" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4 text-center shadow-2xl modal-content border-4 border-white ring-4 ring-primary/20">
+            <div id="modal-icon-bg" class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center bg-green-100">
+                <span id="modal-icon" class="material-symbols-outlined text-5xl text-green-500">check_circle</span>
+            </div>
+            <h2 id="modal-title" class="text-2xl font-black text-gray-800 mb-2">Success!</h2>
+            <p id="modal-message" class="text-gray-600 font-medium mb-6">Action completed successfully.</p>
+            <button onclick="closeModal()" class="w-full bg-primary hover:bg-primary-dark text-white text-xl font-bold py-3 rounded-2xl shadow-[0_4px_0_0_#d68212] active:translate-y-1 active:shadow-none transition-all">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script src="Login.js"></script>
+</body>
+
+</html>

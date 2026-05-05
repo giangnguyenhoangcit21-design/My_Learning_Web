@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Leaderboard - WonderLearn</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#d8f3bf",
+                        "outline": "#f0ebe5",
+                        "inverse-on-surface": "#f8f7f5",
+                        "primary-fixed-dim": "#ffb866",
+                        "inverse-surface": "#221a10",
+                        "surface-bright": "#ffffff",
+                        "background": "#f0f9ff",
+                        "surface-tint": "#f49d25",
+                        "on-surface-variant": "#8a7960",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#2b4c00",
+                        "tertiary-fixed-dim": "#bcdc92",
+                        "on-primary-fixed-variant": "#673d00",
+                        "surface-container-high": "#e0e7ff",
+                        "secondary-fixed": "#c3e8ff",
+                        "tertiary-container": "#fef9c3",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#5CB8E4",
+                        "surface-dim": "#f8f7f5",
+                        "tertiary": "#87C056",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#2b1700",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f0f9ff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaf4fc",
+                        "surface": "#ffffff",
+                        "on-secondary-container": "#0ea5e9",
+                        "secondary-container": "#e0f2fe",
+                        "secondary-fixed-dim": "#78d1ff",
+                        "on-tertiary-container": "#eab308",
+                        "on-background": "#181511",
+                        "surface-variant": "#f1f1f1",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#181511",
+                        "on-secondary-fixed": "#001e2c",
+                        "primary-container": "#fff4e0",
+                        "outline-variant": "#cbd5e1",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffddba",
+                        "on-secondary-fixed-variant": "#004c68",
+                        "surface-container-highest": "#e0f2fe",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#111f00",
+                        "primary": "#f49d25",
+                        "inverse-primary": "#ffb866",
+                        "on-primary-container": "#d68212"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Lexend", "sans-serif"],
+                        "body": ["Lexend", "sans-serif"],
+                        "label": ["Lexend", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'hard': '0 4px 0 0 #d68212',
+                        'hard-secondary': '0 4px 0 0 #0ea5e9',
+                        'glow': '0 0 15px rgba(244, 157, 37, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="Leaderboard.css">
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container pb-24 md:pb-0">
+    <header class="fixed top-0 w-full z-40 docked full-width bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-soft bg-gradient-to-b from-blue-50 to-white dark:from-slate-800 dark:to-slate-900">
+        <div class="flex justify-between items-center px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container transition-all duration-300 active:translate-y-1">
+                    <span class="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+                </button>
+                <h1 class="text-2xl font-black text-orange-500 dark:text-orange-400 font-lexend tracking-tight drop-shadow-sm">Hall of Fame</h1>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-low hover:scale-105 transition-transform duration-300 active:translate-y-1 text-slate-500 dark:text-slate-400">
+                    <span class="material-symbols-outlined">emoji_events</span>
+                </button>
+                <button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-low hover:scale-105 transition-transform duration-300 active:translate-y-1 text-slate-500 dark:text-slate-400">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary bg-primary-container">
+                    <img alt="User's playful avatar" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdIW4dH__ryuAiyyye4Ecay_EXZHq3ZVo3TymMo2JyiYx8j9yRFX3NFmD8BilnWYj1fhyArTYSN06yK2PBQYmbsHqVSxYlasbaQOMXzLiaUvajptAr7UFZRkDQmSdBBLe4R8nC6Z_zbz7d7JbLjGCmtgRYSVEQ6_dO72KgTc2qliD3t094dkue-FOdY5veeMrFoTKmF8qXR5_vDHggJEVhUpR3-1RUoYbRvk6DxgiIHYTuaciUNhgQVSHFimmw4OFxZxSIMGao7nID" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow pt-28 px-4 md:px-8 max-w-5xl mx-auto w-full relative z-10">
+        <div class="absolute top-20 left-0 w-32 h-32 bg-secondary opacity-10 rounded-full blur-3xl animate-float -z-10 pointer-events-none"></div>
+        <div class="absolute top-40 right-10 w-48 h-48 bg-primary opacity-10 rounded-full blur-3xl animate-float-delayed -z-10 pointer-events-none"></div>
+        <section class="mb-12 relative">
+            <h2 class="text-3xl font-black text-center mb-8 text-on-background tracking-tight drop-shadow-sm">Global Leaders</h2>
+            <div id="podium-container" class="flex justify-center items-end gap-2 md:gap-6 mt-16 h-80"></div>
+        </section>
+
+        <section class="mb-12 bg-surface rounded-xl shadow-soft p-4 md:p-6 relative overflow-hidden">
+            <div class="absolute inset-0 bg-surface-container-high opacity-20 z-0"></div>
+            <div id="ranking-list-container" class="flex flex-col gap-4 relative z-10"></div>
+            <div class="mt-6 flex justify-center">
+                <button class="bg-surface-container-high text-on-background font-bold py-3 px-6 rounded-full shadow-[0_4px_0_0_#cbd5e1] hover:bg-secondary-container active:translate-y-[4px] active:shadow-none transition-all duration-300 text-sm">
+                    Load More
+                </button>
+            </div>
+        </section>
+    </main>
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white dark:bg-slate-900 rounded-t-[2.5rem] border-t-4 border-orange-100 dark:border-orange-900/30 shadow-[0_-4px_20px_-2px_rgba(0,0,0,0.05)]">
+        <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-orange-50 dark:hover:bg-orange-900/20 active:scale-95 transition-all duration-200 rounded-[1.5rem]" href="#">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-lexend text-[12px] font-bold mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-orange-50 dark:hover:bg-orange-900/20 active:scale-95 transition-all duration-200 rounded-[1.5rem]" href="#">
+            <span class="material-symbols-outlined">school</span>
+            <span class="font-lexend text-[12px] font-bold mt-1">Learn</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-300 rounded-[1.5rem] px-5 py-2 shadow-[0_4px_0_0_#f49d25] active:translate-y-[4px] active:shadow-none transition-all duration-200" href="#">
+            <span class="material-symbols-outlined fill">leaderboard</span>
+            <span class="font-lexend text-[12px] font-bold mt-1">Rankings</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-orange-50 dark:hover:bg-orange-900/20 active:scale-95 transition-all duration-200 rounded-[1.5rem]" href="#">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-lexend text-[12px] font-bold mt-1">Profile</span>
+        </a>
+    </nav>
+
+    <script src="Leaderboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Starters Level</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff6933",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#23140f",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="Starters_Level.css">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark h-screen flex flex-col overflow-hidden relative">
+
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-10 left-10 text-primary/20 scale-150 transform -rotate-12">
+            <span class="material-symbols-outlined text-[120px]">celebration</span>
+        </div>
+        <div class="absolute top-40 right-20 text-primary/10 scale-110 transform rotate-45">
+            <span class="material-symbols-outlined text-[180px]">star_rate</span>
+        </div>
+        <div class="absolute bottom-20 left-20 text-primary/15 scale-125 transform -rotate-6">
+            <span class="material-symbols-outlined text-[140px]">auto_awesome</span>
+        </div>
+        <div class="absolute bottom-10 right-40 text-primary/20 scale-150 transform rotate-12">
+            <span class="material-symbols-outlined text-[100px]">toys</span>
+        </div>
+        <div class="absolute inset-0 confetti-pattern"></div>
+    </div>
+
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 w-full h-full">
+        <div class="layout-content-container flex flex-col max-w-[800px] w-full items-center justify-center h-full">
+
+            <h1
+                class="text-[#181210] dark:text-white tracking-[0.15em] text-[40px] md:text-[56px] font-extrabold leading-tight text-center pb-8 uppercase drop-shadow-sm">
+                CONGRATULATIONS!
+            </h1>
+
+            <div class="relative w-full max-w-md mx-auto group mb-4">
+                <div class="absolute -left-12 top-0 text-red-500 transform -rotate-12">
+                    <span class="material-symbols-outlined text-[60px]">bubble</span>
+                </div>
+                <div class="absolute -right-8 top-10 text-primary transform rotate-12">
+                    <span class="material-symbols-outlined text-[50px]">bubble</span>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-[#2d1b15] rounded-[3rem] p-8 pb-14 flex flex-col items-center shield-glow border-4 border-white dark:border-[#3d2c26] relative overflow-visible">
+
+                    <div class="relative z-20 -mt-20 mb-4">
+                        <div
+                            class="w-56 h-56 bg-background-light dark:bg-background-dark rounded-full flex items-center justify-center border-8 border-white dark:border-[#2d1b15] shadow-lg overflow-hidden">
+                            <img class="w-full h-full object-cover"
+                                data-alt="A cute orange fox mascot holding a bright yellow star smiling"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRCFP_swE_6FaIHNIpvQ2qS5Gq2kQ7kymfbJSV6bQ-s1VQzb5SdZaItXlnT7nVM0HBIuuLZFD4hQfKhYRnu285f9pR21f3k7TaZslzSmz5Rmmc1kXBRkXm9gj6GFB2MUKWPbb8ydecJ7omk_62Nmw2d80IWObhK1cIBLBYKv98eaqIG3oWYG5gytXjnYG8D_VlnrOkYi3fJusfMl6w6Ajfr_i7UNyt9kJav1F5G_4pbBSaP1ny-MJsrktwo-DGvthMj3MwNse8QF-R" />
+                        </div>
+                        <div class="absolute -top-4 -right-2 text-yellow-400">
+                            <span class="material-symbols-outlined text-[40px] fill-1">star</span>
+                        </div>
+                        <div class="absolute bottom-4 -left-6 text-yellow-400">
+                            <span class="material-symbols-outlined text-[30px] fill-1">star</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="absolute -bottom-6 w-[110%] bg-primary rounded-2xl py-3 px-8 shadow-xl transform rotate-1">
+                        <p class="text-white tracking-wide text-2xl md:text-3xl font-black text-center uppercase">
+                            You are a STARTER!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 pb-8 max-w-[450px]">
+                <p class="text-[#181210] dark:text-gray-200 text-xl font-medium leading-relaxed text-center italic">
+                    "You are beginning a magical English journey!"
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-8 w-full justify-center">
+                <button onclick="window.location.href='../../Main_Menu/Main_Menu.html'"
+                    class="flex-grow md:flex-initial min-w-[280px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-16 bg-primary text-white gap-3 text-2xl font-black leading-normal tracking-wide shadow-[0_8px_0_0_#d14f1f] hover:shadow-[0_4px_0_0_#d14f1f] hover:translate-y-1 transition-all active:shadow-none active:translate-y-2">
+                    START JOURNEY
+                    <span class="material-symbols-outlined text-[32px]">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div class="relative z-10 w-full p-4 flex justify-center opacity-50 absolute bottom-0">
+        <div class="flex gap-4">
+            <span class="material-symbols-outlined text-primary/40">rocket_launch</span>
+            <span class="material-symbols-outlined text-primary/40">local_library</span>
+            <span class="material-symbols-outlined text-primary/40">emoji_events</span>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+.sky-gradient {
+    background: linear-gradient(180deg, #E0F2FE 0%, #FAF9F9 100%);
+}
+
+.dark .sky-gradient {
+    background: linear-gradient(180deg, #0F172A 0%, #1C1F22 100%);
+}
+
+.rainbow-arc {
+    background: linear-gradient(90deg, #ff5f5f, #ffca3a, #8ac926, #1982c4, #6a4c93);
+    filter: blur(40px);
+    opacity: 0.3;
+}
+
+.floating-fox {
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+}

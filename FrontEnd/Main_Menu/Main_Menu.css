@@ -1,0 +1,24 @@
+.island-hover:hover {
+    transform: translatey(-5px);
+    transition: transform 0.3s ease
+}
+
+.level-locked {
+    filter: grayscale(100%);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.wave-bg {
+    background-color: #eaf4fc;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDxpmzq7_U7kX_i7qkR6BppKFBMVhWTyUjGMa7XXBnvQrZfOYdua3bXmBTD3zg6ZPKbKyeaNnsD2AJIM3Xp8-FcSX3-3kLXwqWTj-n21mqp3NtFOrmBeBgc9gpEhrtsZtuYwveD1P-Usqb4ZJMBp8qnsdyWfQeiX8rKNtjgPuFwTmhbi1PRmKIJG2f1FCgs3YzC09aEMMKxY4UfqDQm3RNZItHpf5mI98naUraQQM829P1P1iP9iRd50zshtGb7Dva9x-BK2tacGtzr)
+}
+
+.modal-enter {
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes modalPop {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Level Management - Admin Studio</title>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001e2c",
+                        "secondary-container": "#e0f2fe",
+                        "outline": "#f0ebe5",
+                        "surface-container-low": "#f0f9ff",
+                        "background": "#f0f9ff",
+                        "surface-container-highest": "#e0f2fe",
+                        "primary-fixed": "#ffddba",
+                        "error": "#ba1a1a",
+                        "primary-container": "#fff4e0",
+                        "surface-tint": "#f49d25",
+                        "outline-variant": "#cbd5e1",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb866",
+                        "on-tertiary-fixed": "#111f00",
+                        "primary-fixed-dim": "#ffb866",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#fef9c3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#78d1ff",
+                        "on-surface-variant": "#8a7960",
+                        "on-tertiary-container": "#eab308",
+                        "on-secondary-fixed-variant": "#004c68",
+                        "secondary-fixed": "#c3e8ff",
+                        "on-secondary-container": "#0ea5e9",
+                        "on-primary-container": "#d68212",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#673d00",
+                        "on-surface": "#181511",
+                        "on-error-container": "#93000a",
+                        "on-background": "#181511",
+                        "inverse-surface": "#221a10",
+                        "on-tertiary-fixed-variant": "#2b4c00",
+                        "surface-dim": "#f8f7f5",
+                        "surface-container-high": "#e0e7ff",
+                        "surface-bright": "#ffffff",
+                        "tertiary-fixed-dim": "#bcdc92",
+                        "surface-variant": "#f1f1f1",
+                        "on-primary-fixed": "#2b1700",
+                        "primary": "#f49d25",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#d8f3bf",
+                        "surface": "#ffffff",
+                        "surface-container": "#eaf4fc",
+                        "tertiary": "#87C056",
+                        "secondary": "#5CB8E4",
+                        "inverse-on-surface": "#f8f7f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Lexend"],
+                        "body": ["Lexend"],
+                        "label": ["Lexend"]
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="Admin_Panel.css">
+</head>
+
+<body class="bg-surface-container-low text-on-surface min-h-screen flex overflow-x-hidden">
+
+    <nav class="fixed left-0 top-0 h-screen w-80 flex flex-col gap-4 py-8 px-6 bg-slate-50 dark:bg-slate-950 text-orange-500 dark:text-orange-400 font-['Lexend'] font-bold rounded-r-[3rem] my-4 ml-4 bg-gradient-to-b from-sky-50 to-white dark:from-slate-900 dark:to-slate-950 shadow-[4px_0_24px_-4px_rgba(0,0,0,0.1)] z-50">
+
+        <div class="flex items-center gap-4 mb-8 px-2">
+            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-hard-btn flex-shrink-0">
+                <span class="material-symbols-outlined" data-weight="fill">admin_panel_settings</span>
+            </div>
+            <div>
+                <h1 class="text-xl font-black text-orange-500 leading-tight tracking-tight">Admin</h1>
+                <p class="text-sm text-slate-500 font-medium">Educational Portal</p>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2 flex-grow">
+            <a class="text-slate-500 dark:text-slate-400 hover:text-orange-500 px-6 py-3 flex items-center gap-3 transition-colors hover:translate-x-2 transition-all duration-300 active:translate-y-1 active:shadow-none transition-all" href="../Main_Menu/Main_Menu.html">
+                <span class="material-symbols-outlined">logout</span>
+                Exit to App
+            </a>
+
+            <a id="tab-levels-btn" onclick="switchTab('levels')" class="cursor-pointer bg-orange-500 text-white shadow-[0_4px_0_0_#d68212] rounded-full scale-105 px-6 py-3 flex items-center gap-3 hover:translate-x-2 transition-all duration-300 active:translate-y-1 active:shadow-none transition-all">
+                <span class="material-symbols-outlined" data-weight="fill">layers</span>
+                Level Management
+            </a>
+
+            <a id="tab-shop-btn" onclick="switchTab('shop')" class="cursor-pointer text-slate-500 dark:text-slate-400 hover:text-orange-500 px-6 py-3 flex items-center gap-3 transition-colors hover:translate-x-2 transition-all duration-300 active:translate-y-1 active:shadow-none transition-all">
+                <span class="material-symbols-outlined">storefront</span>
+                Shop Management
+            </a>
+        </div>
+
+        <div class="mt-auto px-2">
+            <button onclick="window.location.href='../Login/Login.html';" class="w-full bg-surface text-error border-2 border-error-container px-6 py-4 rounded-xl font-bold flex justify-center items-center gap-2 hover:bg-error-container transition-all duration-300 island-hover">
+                Log Out
+                <span class="material-symbols-outlined text-sm">logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="ml-96 w-[calc(100%-24rem)] min-h-screen p-10 flex flex-col gap-10">
+
+        <header class="flex justify-between items-end">
+            <div>
+                <h2 id="main-title" class="text-[36px] font-black tracking-tight text-on-surface drop-shadow-sm mb-2">Level Management</h2>
+                <p class="text-on-surface-variant font-medium text-lg">Organize, create, and oversee educational stages.</p>
+            </div>
+            <button id="btn-create-level" onclick="openCreateLevel()" class="bg-primary text-white font-bold text-lg px-8 py-4 rounded-xl shadow-hard-btn flex items-center gap-3 active:translate-y-1 active:shadow-none transition-all island-hover">
+                <span class="material-symbols-outlined font-bold">add_circle</span>
+                Create New Level
+            </button>
+            <button id="btn-create-shop" onclick="showModalShop()" class="hidden bg-secondary text-white font-bold text-lg px-8 py-4 rounded-xl shadow-[0_4px_0_0_#0ea5e9] flex items-center gap-3 active:translate-y-1 active:shadow-none transition-all island-hover">
+                <span class="material-symbols-outlined font-bold">add_shopping_cart</span>
+                Create Shop Item
+            </button>
+        </header>
+
+        <section class="grid grid-cols-2 gap-6">
+            <div class="bg-surface rounded-xl p-6 shadow-soft flex items-center gap-6 island-hover relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 opacity-5 text-primary">
+                    <span class="material-symbols-outlined text-[120px]" data-weight="fill">layers</span>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0 relative z-10">
+                    <span class="material-symbols-outlined text-3xl" data-weight="fill">library_books</span>
+                </div>
+                <div class="relative z-10">
+                    <p class="text-on-surface-variant font-bold text-sm uppercase tracking-wider mb-1">Total Active Levels</p>
+                    <p id="stat-levels" class="text-[36px] font-black text-on-surface leading-none drop-shadow-sm">0</p>
+                </div>
+            </div>
+
+            <div class="bg-surface rounded-xl p-6 shadow-soft flex items-center gap-6 island-hover relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 opacity-5 text-secondary">
+                    <span class="material-symbols-outlined text-[120px]" data-weight="fill">storefront</span>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0 relative z-10">
+                    <span class="material-symbols-outlined text-3xl" data-weight="fill">inventory_2</span>
+                </div>
+                <div class="relative z-10">
+                    <p class="text-on-surface-variant font-bold text-sm uppercase tracking-wider mb-1">Total Shop Items</p>
+                    <p id="stat-shop" class="text-[36px] font-black text-on-surface leading-none drop-shadow-sm">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-levels" class="flex flex-col gap-6">
+            <h3 class="text-[24px] font-black text-on-surface tracking-tight drop-shadow-sm">Manage All Levels</h3>
+            <div id="levels-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </section>
+        <section class="hidden flex-col gap-6" id="section-shop">
+            <h3 class="text-[24px] font-black text-on-surface tracking-tight drop-shadow-sm">Manage Shop Items</h3>
+            <div id="shop-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </section>
+    </main>
+
+    <div id="modal-level" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="relative w-full max-w-5xl">
+            <button onclick="hideModal('modal-level')" class="absolute top-6 right-8 bg-gray-200 text-gray-700 rounded-full w-10 h-10 flex items-center justify-center z-[60] hover:bg-red-500 hover:text-white shadow-sm transition-colors"><span class="material-symbols-outlined text-gray-700">close</span></button>
+            <div class="bg-surface rounded-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+                <form id="level-form">
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-primary/20 mb-8 sticky top-0 z-40 backdrop-blur-md bg-white/90">
+                        <div class="grid grid-cols-1 md:grid-cols-10 gap-4 items-end">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">ID</label>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center font-black text-lg">L</div>
+                                    <input type="number" id="level-id" required min="1" class="w-full bg-transparent border-b-2 border-gray-200 p-2 text-2xl font-black text-gray-800 focus:ring-0 focus:border-primary placeholder:text-gray-300">
+                                </div>
+                            </div>
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Name</label>
+                                <input type="text" id="level-name" required class="w-full bg-gray-50 border-gray-200 rounded-xl font-bold text-lg focus:ring-primary focus:border-primary">
+                            </div>
+                            <div class="md:col-span-3 relative">
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-1 flex items-center justify-between"><span>Icon Code</span> <a href="https://fonts.google.com/icons?icon.style=Rounded" target="_blank" class="text-primary hover:text-orange-500 hover:underline capitalize font-medium flex items-center gap-1" title="Browse Google Material Icons"><span class="material-symbols-outlined text-[14px]">open_in_new</span> Get Icons</a></label>
+                                <div class="flex items-center">
+                                    <input type="text" id="level-icon" required oninput="previewIcon(this.value)" class="w-full bg-gray-50 border-gray-200 rounded-xl font-bold text-lg focus:ring-primary focus:border-primary pr-10">
+                                    <span class="material-symbols-outlined absolute right-3 text-primary text-2xl" id="icon-preview">extension</span>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="w-full py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-black text-lg shadow-button active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined">save</span> SAVE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="questions-container" class="space-y-8"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-shop" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="relative w-full max-w-3xl">
+            <button onclick="hideModal('modal-shop')" class="absolute top-6 right-8 bg-gray-200 text-gray-700 rounded-full w-10 h-10 flex items-center justify-center z-[60] hover:bg-red-500 hover:text-white shadow-sm transition-colors"><span class="material-symbols-outlined text-gray-700">close</span></button>
+            <div class="bg-surface rounded-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+                <form id="shop-form">
+                    <div class="bg-white rounded-3xl p-8 shadow-md border-2 border-primary/20 max-w-3xl mx-auto">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-3xl">add_shopping_cart</span> New Shop Item
+                        </h2>
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div><label class="block text-xs font-bold text-gray-400 uppercase mb-2">Item Name</label><input type="text" id="shop-name" required class="w-full bg-gray-50 border-gray-200 rounded-xl font-bold text-lg focus:ring-primary focus:border-primary h-12"></div>
+                                <div><label class="block text-xs font-bold text-gray-400 uppercase mb-2">Price (Stars)</label>
+                                    <div class="relative"><input type="number" id="shop-price" required class="w-full bg-gray-50 border-gray-200 rounded-xl font-bold text-lg focus:ring-primary focus:border-primary pl-10 h-12"><span class="material-symbols-outlined absolute left-3 top-3 text-primary">star</span></div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Image URL</label>
+                                <div class="flex gap-4">
+                                    <div class="w-24 h-24 bg-gray-50 rounded-2xl flex-shrink-0 flex items-center justify-center border-2 border-dashed border-gray-300 overflow-hidden">
+                                        <img id="shop-img-preview" src="" class="w-full h-full object-contain hidden p-2">
+                                        <span class="material-symbols-outlined text-gray-300 text-3xl" id="shop-icon-placeholder">image</span>
+                                    </div>
+                                    <div class="flex-1 flex flex-col justify-center">
+                                        <input type="url" id="shop-image" required oninput="previewShopImage(this.value)" class="w-full bg-gray-50 border-gray-200 rounded-xl text-sm font-bold focus:ring-primary focus:border-primary h-12">
+                                    </div>
+                                </div>
+                            </div>
+                            <div><label class="block text-xs font-bold text-gray-400 uppercase mb-2">Description</label><input type="text" id="shop-desc" class="w-full bg-gray-50 border-gray-200 rounded-xl font-bold text-lg focus:ring-primary focus:border-primary h-12"></div>
+                            <div class="grid grid-cols-3 gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                                <div><label class="block text-xs font-bold text-gray-400 uppercase mb-2">Tag</label><input type="text" id="shop-tag" class="w-full bg-white border-gray-200 rounded-lg font-bold text-sm focus:ring-primary focus:border-primary text-center"></div>
+                                <div><label class="block text-xs font-bold text-gray-400 uppercase mb-2">Bg Color</label>
+                                    <div class="relative h-10 w-full"><input type="color" id="shop-color-bg" value="#FFF4E0" class="absolute inset-0 w-full h-full rounded-lg cursor-pointer border-2 border-gray-200"></div>
+                                </div>
+                                <div><label class="block text-xs font-bold text-gray-400 uppercase mb-2">Text Color</label>
+                                    <div class="relative h-10 w-full"><input type="color" id="shop-color-main" value="#F49D25" class="absolute inset-0 w-full h-full rounded-lg cursor-pointer border-2 border-gray-200"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-primary hover:bg-primary-dark text-white rounded-xl font-black text-xl shadow-button active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2 mt-4"><span class="material-symbols-outlined">add_circle</span> ADD TO SHOP</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-confirm" class="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-surface rounded-3xl w-full max-w-sm relative p-8 shadow-2xl transform transition-all text-center">
+            <div class="w-20 h-20 bg-error-container rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-error text-4xl">delete_forever</span>
+            </div>
+            <h3 class="text-2xl font-black text-on-surface mb-2">Are you sure?</h3>
+            <p id="confirm-msg" class="text-on-surface-variant font-medium mb-8">This action cannot be undone.</p>
+            <div class="flex gap-4 w-full">
+                <button onclick="closeConfirm()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors">Cancel</button>
+                <button id="confirm-btn-yes" class="flex-1 py-3 bg-error hover:bg-red-700 text-white font-bold rounded-xl shadow-md transition-colors">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 bg-white px-6 py-4 rounded-xl shadow-2xl border-l-8 border-green-500 transform translate-y-40 transition-all duration-300 flex items-center gap-3 z-50">
+        <span class="material-symbols-outlined text-green-500 text-3xl">check_circle</span>
+        <div>
+            <h4 class="font-bold text-gray-800 text-lg">Success!</h4>
+            <p id="toast-msg" class="text-sm text-gray-500">Action completed.</p>
+        </div>
+    </div>
+
+    <script src="Admin_Panel.js"></script>
+
+</body>
+
+</html>

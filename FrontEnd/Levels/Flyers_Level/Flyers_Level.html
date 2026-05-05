@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Flyers Level</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f67e55",
+                        "background-light": "#fafaf9",
+                        "background-dark": "#1c1f22",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="Flyers_Level.css">
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#181311] dark:text-white transition-colors duration-300 h-screen overflow-hidden">
+
+    <div class="relative flex h-full w-full flex-col">
+
+        <main class="flex-1 relative flex flex-col items-center justify-center px-4 h-full py-4">
+
+            <div class="absolute inset-0 pointer-events-none sky-gradient z-0"></div>
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rainbow-arc rounded-full z-0">
+            </div>
+
+            <div
+                class="relative z-10 w-full max-w-4xl flex flex-col items-center justify-center h-full gap-2 md:gap-4 lg:gap-6">
+
+                <h1
+                    class="text-primary tracking-tighter text-4xl md:text-6xl font-black leading-none text-center italic drop-shadow-sm uppercase flex-shrink-0">
+                    FANTASTIC!
+                </h1>
+
+                <div
+                    class="relative w-full max-w-lg aspect-square flex items-center justify-center scale-90 md:scale-100 flex-shrink-1 max-h-[30vh] md:max-h-[40vh]">
+                    <span
+                        class="material-symbols-outlined absolute top-10 left-0 text-6xl text-white/80 drop-shadow-sm">cloud</span>
+                    <span
+                        class="material-symbols-outlined absolute top-20 right-4 text-7xl text-white/90 drop-shadow-md">cloud</span>
+                    <span
+                        class="material-symbols-outlined absolute bottom-12 left-8 text-5xl text-white/70 drop-shadow-sm">cloud</span>
+
+                    <div
+                        class="h-full aspect-square rounded-full bg-white dark:bg-gray-800 border-[10px] border-white dark:border-gray-700 shadow-2xl overflow-hidden floating-fox relative group">
+                        <div class="absolute inset-0 bg-primary/10 transition-colors group-hover:bg-primary/5"></div>
+                        <div class="w-full h-full bg-center bg-no-repeat bg-cover"
+                            data-alt="A heroic fox mascot wearing aviator goggles and a red cape flying through a blue sky with a rainbow"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDy7lF65Nj0wGohKwHCTO6d3yQNwtB5j6kUfUKspjm2ItU3xUNuXOwbBKC1KYucq_uTuZNAHCK1w6Anrm0qaNWfHqnJuzqaxW-dOxcCxQqOyu6u0Zh__uYgZQLGLJw8UCxN1rh7Oy06FOL3jAcXkREYoaWRB9TgIn4M2DnIt5-LfVQ9zZYXPQlQ9hOL6Y9kryJ7uPP-KpzxbrRhV1LxDx5W-vOAoTxMhR9pvgq7_CV5gYwl1e-v6MSyYFFuhf8doBUxMSfW6sTbbi6h");'>
+                        </div>
+                        <div class="absolute inset-0 rounded-full border-[1px] border-white/20 pointer-events-none">
+                        </div>
+                    </div>
+
+                    <span
+                        class="material-symbols-outlined absolute top-0 right-1/4 text-yellow-400 text-3xl">star</span>
+                    <span
+                        class="material-symbols-outlined absolute bottom-1/4 right-10 text-yellow-300 text-4xl">colors_spark</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 text-center max-w-2xl flex-shrink-0">
+                    <div class="bg-primary px-8 py-2 rounded-full shadow-lg -rotate-1 transform">
+                        <p
+                            class="text-white text-xl md:text-3xl font-black leading-tight tracking-[-0.033em] uppercase">
+                            You are a FLYER!
+                        </p>
+                    </div>
+                    <p class="text-[#8a6b60] dark:text-gray-400 text-base md:text-xl font-medium leading-normal mt-2">
+                        You're soaring high with your English skills!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 w-full max-w-2xl px-4 flex-shrink-0">
+                    <div
+                        class="bg-white/50 dark:bg-white/5 p-2 rounded-xl border border-white dark:border-white/10 flex flex-col items-center gap-1">
+                        <span class="material-symbols-outlined text-primary text-2xl">rocket_launch</span>
+                        <span class="font-bold text-xs md:text-sm">Top Speed</span>
+                    </div>
+                    <div
+                        class="bg-white/50 dark:bg-white/5 p-2 rounded-xl border border-white dark:border-white/10 flex flex-col items-center gap-1">
+                        <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+                        <span class="font-bold text-xs md:text-sm">Level 3</span>
+                    </div>
+                    <div
+                        class="bg-white/50 dark:bg-white/5 p-2 rounded-xl border border-white dark:border-white/10 flex flex-col items-center gap-1">
+                        <span class="material-symbols-outlined text-primary text-2xl">auto_graph</span>
+                        <span class="font-bold text-xs md:text-sm">Flyer Rank</span>
+                    </div>
+                </div>
+
+                <div class="flex px-4 pt-2 justify-center w-full flex-shrink-0 pb-4">
+                    <button onclick="window.location.href='../../Main_Menu/Main_Menu.html'"
+                        class="group flex min-w-[240px] md:min-w-[300px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 md:h-16 px-6 bg-primary text-white gap-3 shadow-[0_8px_30px_-10px_rgba(246,126,85,0.5)] hover:shadow-[0_12px_40px_-10px_rgba(246,126,85,0.6)] hover:scale-105 transition-all duration-300">
+                        <span
+                            class="material-symbols-outlined text-2xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">rocket_launch</span>
+                        <span class="truncate text-lg md:text-xl font-black tracking-wide uppercase">Fly to
+                            Lessons</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+</body>
+
+</html>

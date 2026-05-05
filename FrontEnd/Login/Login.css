@@ -1,0 +1,21 @@
+.hidden-form { display: none; }
+.fade-in { animation: fadeIn 0.3s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.tab-btn {
+    padding-bottom: 0.5rem; color: #9ca3af; font-weight: 700;
+    border-bottom-width: 4px; border-color: transparent;
+    transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms; font-size: 1.125rem; line-height: 1.75rem; cursor: pointer;
+}
+.tab-btn.active { color: #f49d25; border-color: #f49d25; }
+input::-ms-reveal, input::-ms-clear { display: none; }
+.eye-icon {
+    color: #9ca3af; cursor: pointer;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms; user-select: none; margin-left: 0.5rem;
+}
+.eye-icon:hover { color: #f49d25; }
+#custom-modal { background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); }
+.modal-content { animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes popUp { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }

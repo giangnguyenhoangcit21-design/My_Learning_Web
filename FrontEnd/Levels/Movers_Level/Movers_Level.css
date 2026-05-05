@@ -1,0 +1,11 @@
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.scout-badge-glow {
+    box-shadow: 0 0 40px rgba(0, 178, 170, 0.2), 0 0 80px rgba(255, 245, 170, 0.15);
+}
+
+.forest-gradient {
+    background: linear-gradient(180deg, rgba(249, 246, 240, 0) 0%, rgba(87, 134, 94, 0.1) 100%);
+}

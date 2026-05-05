@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#f49d25", "primary-dark": "#d68212", "secondary": "#5CB8E4", "accent": "#87C056", "background-light": "#f8f7f5", "background-dark": "#221a10", "surface-light": "#ffffff", "surface-dark": "#2d2418", "text-main": "#181511", "text-sub": "#8a7960", },
+                    fontFamily: { "display": ["Lexend", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "2xl": "4rem", "full": "9999px" },
+                    boxShadow: { "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)", "hard": "0 4px 0 0 rgba(0,0,0,0.1)", "glow": "0 0 15px rgba(244, 157, 37, 0.5)", }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="Shop.css">
+</head>
+
+<body class="bg-[#f0f9ff] dark:bg-background-dark font-display text-text-main overflow-x-hidden">
+
+    <div id="confirm-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-[#2d2418] w-full max-w-sm p-6 rounded-3xl shadow-2xl text-center modal-enter mx-4">
+            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-5xl text-blue-500">shopping_cart</span>
+            </div>
+            <h3 class="text-2xl font-black text-text-main dark:text-white mb-2">Unlock this Friend?</h3>
+            <p class="text-gray-500 dark:text-gray-400 font-medium mb-6">Cost: <span id="confirm-price" class="text-primary font-bold text-lg">50</span> Stars.</p>
+            <div class="flex gap-3">
+                <button onclick="closeModal('confirm-modal')" class="flex-1 py-3 bg-gray-200 text-gray-600 rounded-xl font-bold hover:bg-gray-300 transition-colors">No, wait</button>
+                <button onclick="processPurchase()" class="flex-1 py-3 bg-primary text-white rounded-xl font-bold shadow-[0_4px_0_0_#d68212] active:translate-y-[4px] active:shadow-none transition-all">Yes, buy it!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-[#2d2418] w-full max-w-sm p-6 rounded-3xl shadow-2xl text-center modal-enter mx-4 relative overflow-hidden">
+            <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                <span class="material-symbols-outlined text-5xl text-primary">check_circle</span>
+            </div>
+            <h3 class="text-3xl font-black text-primary mb-2">Awesome!</h3>
+            <p class="text-gray-500 dark:text-gray-400 font-medium mb-6">New avatar equipped!</p>
+            <button onclick="finishTransaction()" class="w-full py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold shadow-[0_4px_0_0_#d68212] active:translate-y-[4px] active:shadow-none transition-all">Cool!</button>
+        </div>
+    </div>
+
+    <div id="error-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden">
+        <div class="bg-white dark:bg-[#2d2418] w-full max-w-sm p-6 rounded-3xl shadow-2xl text-center modal-enter mx-4">
+            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 shake-animation">
+                <span class="material-symbols-outlined text-5xl text-red-500">savings</span>
+            </div>
+            <h3 class="text-2xl font-black text-text-main dark:text-white mb-2">Oh no!</h3>
+            <p class="text-gray-500 dark:text-gray-400 font-medium mb-6">You need <span id="error-price" class="font-bold text-red-500">50</span> Stars.<br>Play more games to earn stars!</p>
+            <button onclick="closeModal('error-modal')" class="w-full py-3 bg-gray-200 text-gray-600 rounded-xl font-bold hover:bg-gray-300 transition-colors">Okay</button>
+        </div>
+    </div>
+
+    <div class="relative flex flex-col min-h-screen w-full">
+        <header class="sticky top-0 z-50 w-full bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-md border-b border-[#f0ebe5] dark:border-[#3a2e20] shadow-sm px-4 lg:px-8 py-3">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-3"><a href="../Main_Menu/Main_Menu.html"><button class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"><span class="material-symbols-outlined font-bold text-2xl">arrow_back</span></button></a><span class="hidden md:block text-xl font-black tracking-tight text-text-main dark:text-white">WonderLearn Shop</span></div>
+                <div class="flex items-center gap-3 md:gap-6">
+                    <div class="flex items-center gap-3 bg-white dark:bg-[#3d3226] border-2 border-primary/30 dark:border-[#5a4a38] rounded-full pl-2 pr-5 py-1.5 shadow-glow transform scale-105">
+                        <div class="size-8 rounded-full bg-primary flex items-center justify-center text-white sparkle-animation">
+                            <span class="material-symbols-outlined text-lg fill-1">star</span>
+                        </div>
+                        <div class="flex flex-col"><span class="text-xs uppercase font-bold text-text-sub dark:text-[#b09e85] leading-none">Your Stars</span><span id="display-stars-header" class="text-sm font-black text-text-main dark:text-white leading-none">0</span></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3 cursor-pointer group">
+                        <div id="display-avatar" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-4 border-white dark:border-[#3d3226] shadow-md bg-cover bg-center"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFg_6vjQq2KM57RSaUVM9sGXImwpM17cAUjkVHljliwhmdhw79OwfnAvv_Vs3riJJMlr4jrSR2V9dcrAB0VBaLbn3dgwXDRHfSU5lOBuNB8NCM4K2DtUMEwfv--kHiFCbNzBNfY7Mj79TZ_DRhPuWBj_pB3sAGFVoLlqyTWVtoR5Yhxqk1Sjrj4iCQsVMrCGqKaTDatk9B13myvR5wWR38jG5HiY49z8QMG3LcmmPxEhkN6Gg-QGmKTWUgV9w6_Zu6252Ad4cLeMlX');">
+                        </div>
+                        <div class="hidden md:flex flex-col"><span id="display-name" class="text-base font-bold text-text-main dark:text-white leading-tight">Friend</span><span class="text-xs font-medium text-text-sub dark:text-[#b09e85]">Super Shopper</span></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col items-center w-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-fixed">
+            <section class="w-full relative py-10 overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-blue-100 to-[#f0f9ff] dark:from-[#2d2418] dark:to-[#1a150e] -z-10"></div>
+                <div class="max-w-4xl mx-auto px-4 text-center z-10 relative">
+                    <h1 class="text-3xl md:text-5xl font-black text-primary dark:text-primary mb-4 drop-shadow-sm">Character Shop</h1>
+                    <p class="text-xl text-text-sub dark:text-[#d1c7b7] font-medium mb-8">Spend your stars to unlock new magical friends!</p>
+                    <div class="inline-flex items-center bg-white dark:bg-[#3d3226] rounded-full px-8 py-4 shadow-soft border-4 border-[#fff4e0] dark:border-[#4d4032] gap-4">
+                        <div class="bg-primary/10 rounded-full p-3"><span class="material-symbols-outlined text-4xl text-primary sparkle-animation">savings</span></div>
+                        <div class="text-left">
+                            <p class="text-sm font-bold text-text-sub uppercase tracking-wider">Current Balance</p>
+                            <p class="text-4xl font-black text-primary leading-none"><span id="display-stars-balance">0</span> <span class="text-xl text-text-main dark:text-white">Stars</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="w-full max-w-7xl mx-auto px-4 pb-20">
+                <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="col-span-full text-center text-gray-400 font-bold text-xl py-10">Loading awesome items...</div>
+                </div>
+            </section>
+        </main>
+        <footer class="bg-white dark:bg-[#1a150e] border-t border-[#f0ebe5] dark:border-[#2d2418] py-6">
+            <div class="max-w-7xl mx-auto px-6 flex justify-center items-center">
+                <p class="text-sm text-text-sub dark:text-[#8a7960] font-medium">Keep learning to earn more stars!</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="Shop.js"></script>
+</body>
+
+</html>

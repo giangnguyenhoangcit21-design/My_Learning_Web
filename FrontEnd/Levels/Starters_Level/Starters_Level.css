@@ -1,0 +1,14 @@
+body {
+    font-family: "Spline Sans", sans-serif;
+}
+
+.confetti-pattern {
+    background-image: radial-gradient(#ff6933 1px, transparent 0);
+    background-size: 40px 40px;
+    background-position: -19px -19px;
+    opacity: 0.1;
+}
+
+.shield-glow {
+    box-shadow: 0 0 60px -15px rgba(255, 105, 51, 0.3);
+}
